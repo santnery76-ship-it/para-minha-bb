@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ana Luiza ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+    background: url("background.jpg") center/cover no-repeat;
+    overflow: hidden;
+}
+
+/* overlay */
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+}
+
+/* caixa */
+.caixa {
+    position: relative;
+    z-index: 2;
+    background: rgba(255,255,255,0.1);
+    padding: 40px;
+    border-radius: 20px;
+    backdrop-filter: blur(8px);
+    max-width: 500px;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 18px;
+    margin: 10px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.sim {
+    background: #28a745;
+    color: white;
+}
+
+.nao {
+    background: #dc3545;
+    color: white;
+}
+
+/* ROSAS + CORAÇÕES (SEM BRILHO) */
+.fall {
+    position: absolute;
+    font-size: 22px;
+    animation: fall 4s linear forwards;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-10%); opacity: 1; }
+    100% { transform: translateY(110vh); opacity: 0; }
+}
+
+/* mensagens */
+.msg {
+    position: absolute;
+    color: white;
+    font-size: 18px;
+    animation: float 4s ease-out forwards;
+}
+
+@keyframes float {
+    0% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(-200px); }
+}
+
+/* tela final */
+.final {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 42px;
+    color: #ff4d6d;
+    text-shadow: none;
+    z-index: 999;
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay"></div>
+
+<div class="caixa">
+    <h1>Ana Luiza 💖</h1>
+
+    <p>
+        Eu quero ter você de volta meu amor ❤️<br><br>
+        💞 Você quer voltar a ser minha Luluzinha, minha namorada? 💞
+    </p>
+
+    <button class="sim" onclick="aceitou()">Sim ❤️</button>
+    <button class="nao" onclick="nao()">Não 😅</button>
+
+    <h2 id="mensagem"></h2>
+</div>
+
+<script>
+
+function nao(){
+    alert("😢 Eu ainda vou te esperar... ❤️");
+}
+
+function aceitou(){
+    document.getElementById("mensagem").innerHTML =
+    "💖 Eu te amo Luluzinha ❤️";
+
+    startEffects();
+    finalScreen();
+}
+
+/* efeitos */
+function startEffects(){
+    setInterval(createFall, 120);
+    setInterval(createMessage, 600);
+}
+
+/* ROSAS + CORAÇÕES */
+function createFall(){
+    const symbols = ["🌹", "❤️"];
+
+    const el = document.createElement("div");
+    el.classList.add("fall");
+
+    el.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.fontSize = (Math.random() * 25 + 20) + "px";
+
+    document.body.appendChild(el);
+
+    setTimeout(() => el.remove(), 4000);
+}
+
+/* mensagens românticas */
+function createMessage(){
+    const frases = [
+        "eu te amo ❤️",
+        "te amo infinitamente 💖",
+        "amo você 💕",
+        "você é meu tudo ❤️",
+        "meu amor ❤️",
+        "pra sempre nós 💞"
+    ];
+
+    const msg = document.createElement("div");
+    msg.classList.add("msg");
+
+    msg.innerHTML = frases[Math.floor(Math.random() * frases.length)];
+
+    msg.style.left = Math.random() * 100 + "vw";
+    msg.style.top = "80vh";
+
+    document.body.appendChild(msg);
+
+    setTimeout(() => msg.remove(), 4000);
+}
+
+/* tela final */
+function finalScreen(){
+    setTimeout(() => {
+        const div = document.createElement("div");
+        div.classList.add("final");
+        div.innerHTML = "💖 EU TE AMO LULUZINHA 💖";
+        document.body.appendChild(div);
+    }, 2000);
+}
+
+</script>
+
+</body>
+</html>
